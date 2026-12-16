@@ -55,20 +55,20 @@ jobs:
       - name: Test
         run: dotnet test -c Release --no-build --report-xunit-xml --report-xunit-xml-filename test-results.xml --results-directory ./TestResults --ignore-exit-code 8
         
-      - name: Generate self-contained HTML report
-        if: always()
-        uses: sabaka-chabaka/xunit-html-report-action@v1
-        with:
-          reports-path: 'TestResults/**/*.xml'
-          output-path: 'artifacts/xunit-report.html'
-          title: 'xUnit Test Results'
+        #- name: Generate self-contained HTML report
+        #if: always()
+        #uses: sabaka-chabaka/xunit-html-report-action@v1
+          #with:
+          #reports-path: 'TestResults/**/*.xml'
+          #output-path: 'artifacts/xunit-report.html'
+          #title: 'xUnit Test Results'
           
-      - name: Upload HTML report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: xunit-html-report-windows
-          path: artifacts/xunit-report.html
+      #- name: Upload HTML report
+        #if: always()
+        #uses: actions/upload-artifact@v7
+          #with:
+          #name: xunit-html-report-windows
+          #path: artifacts/xunit-report.html
         
   publish-windows:
     name: Publish Solution (Windows)
