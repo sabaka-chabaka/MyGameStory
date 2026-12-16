@@ -1,6 +1,11 @@
 <Solution>
     <Folder Name="/src/">
+        <Project Path="src/MyGameStory.Models/MyGameStory.Models.csproj" />
+        <Project Path="src/MyGameStory.Monitor/MyGameStory.Monitor.csproj" />
+        <Project Path="src/MyGameStory.UI/MyGameStory.UI.csproj" />
     </Folder>
     <Folder Name="/tests/">
+        <Project Path="tests/MyGameStory.Monitor.Tests/MyGameStory.Monitor.Tests.csproj" />
+        <Project Path="tests/MyGameStory.UI.Tests/MyGameStory.UI.Tests.csproj" />
     </Folder>
 </Solution> 
