@@ -1,5 +1,6 @@
 <Solution>
     <Folder Name="/src/">
+        <Project Path="src/MyGameStory.Data/MyGameStory.Data.csproj" />
         <Project Path="src/MyGameStory.Models/MyGameStory.Models.csproj" />
         <Project Path="src/MyGameStory.Monitor/MyGameStory.Monitor.csproj" />
         <Project Path="src/MyGameStory.UI/MyGameStory.UI.csproj" />
