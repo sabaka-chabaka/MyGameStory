@@ -19,9 +19,11 @@
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\MyGameStory.Data\MyGameStory.Data.csproj" />
       <ProjectReference Include="..\MyGameStory.Models\MyGameStory.Models.csproj" />
       <ProjectReference Include="..\MyGameStory.Monitor\MyGameStory.Monitor.csproj" />
     </ItemGroup>
