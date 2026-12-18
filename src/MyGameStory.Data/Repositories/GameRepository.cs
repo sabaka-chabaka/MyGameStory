@@ -6,6 +6,11 @@ namespace MyGameStory.Data.Repositories;
 
 public class GameRepository(AppDbContext db) : IGameRepository
 {
+    public async Task<List<Game>> GetAllGames()
+    {
+        return  await db.Games.ToListAsync();
+    }
+
     public async Task<Game> GetByIdAsync(Guid id, CancellationToken ct)
     {
         return await db.Games.FirstOrDefaultAsync(x  => x.Id == id, ct) ??
