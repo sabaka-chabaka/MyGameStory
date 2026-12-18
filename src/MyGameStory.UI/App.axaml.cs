@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using MyGameStory.Data;
 using MyGameStory.Data.Repositories;
 using MyGameStory.Models.Repositories;
+using MyGameStory.Monitor;
 using MyGameStory.UI.ViewModels;
 using MyGameStory.UI.Views;
 
@@ -13,6 +14,8 @@ namespace MyGameStory.UI;
 
 public partial class App : Application
 {
+    readonly CancellationTokenSource _cts = new();
+    
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -30,15 +33,38 @@ public partial class App : Application
                     .Database.Migrate();
             }
 
+            _ = StartGameMonitoringAsync(provider, _cts.Token);
+
             desktop.MainWindow = new MainWindow
             {
                 DataContext = provider.GetRequiredService<MainViewModel>(),
             };
 
-            desktop.Exit += (_, _) => provider.Dispose();
+            desktop.Exit += (_, _) =>
+            {
+                _cts.Cancel();
+                _cts.Dispose();
+                provider.Dispose();
+            };
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+    
+    private static async Task StartGameMonitoringAsync(IServiceProvider provider, CancellationToken ct)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(1));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(ct))
+            {
+                await using var scope = provider.CreateAsyncScope();
+                var monitor = scope.ServiceProvider.GetRequiredService<GameMonitor>();
+                
+                await monitor.CheckGames(ct);
+            }
+        }
+        catch (OperationCanceledException) { }
     }
 
     private static ServiceProvider ConfigureServices()
@@ -53,6 +79,7 @@ public partial class App : Application
         services.AddDbContextFactory<AppDbContext>(o =>
             o.UseSqlite($"Data Source={Path.Combine(dir, "games.db")}"));
         services.AddScoped<IGameRepository, GameRepository>();
+        services.AddScoped<GameMonitor>();
         services.AddTransient<MainViewModel>();
 
         return services.BuildServiceProvider(
