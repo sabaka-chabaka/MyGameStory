@@ -36,6 +36,10 @@ public class GameConfiguration : IEntityTypeConfiguration<Game>
             .IsRequired()
             .HasDefaultValue(0);
 
+        builder.Property(g => g.Minutes)
+            .IsRequired()
+            .HasDefaultValue(0);
+
         builder.Property(g => g.Comment)
             .IsRequired()
             .HasMaxLength(2000)

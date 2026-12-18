@@ -11,4 +11,5 @@ public class Game
     public GameStatus Status { get; set; } = GameStatus.NotStarted;
     public string ExePath { get; set; } = string.Empty;
     public int Hours { get; set; }
+    public int Minutes { get; set; }
 }
