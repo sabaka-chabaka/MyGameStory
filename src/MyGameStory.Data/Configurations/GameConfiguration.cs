@@ -31,6 +31,10 @@ public class GameConfiguration : IEntityTypeConfiguration<Game>
         builder.Property(g => g.Rating)
             .IsRequired()
             .HasDefaultValue(0);
+        
+        builder.Property(g => g.Hours)
+            .IsRequired()
+            .HasDefaultValue(0);
 
         builder.Property(g => g.Comment)
             .IsRequired()
