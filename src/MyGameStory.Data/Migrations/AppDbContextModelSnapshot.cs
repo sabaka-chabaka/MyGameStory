@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217205115_Initial";
+    public override string LastMigrationId => "20261218191817_Monitoring";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -47,6 +47,16 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(500)
                     .HasColumnType("TEXT")
                     .HasDefaultValue("");
+
+                b.Property<int>("Hours")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(0);
+
+                b.Property<int>("Minutes")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(0);
 
                 b.Property<string>("PhotoPath")
                     .IsRequired()
