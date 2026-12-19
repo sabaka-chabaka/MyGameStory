@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218191817_Monitoring";
+    public override string LastMigrationId => "20261219153721_DailyHoursAdditional";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -87,6 +87,45 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Title");
 
                 b.ToTable("Games");
+            });
+
+        modelBuilder.Entity("MyGameStory.Models.Entities.GameDailyHours", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateOnly>("Date")
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid>("GameId")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Hours")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("Id");
+
+                b.HasIndex("GameId", "Date")
+                    .IsUnique();
+
+                b.ToTable("DailyHours");
+            });
+
+        modelBuilder.Entity("MyGameStory.Models.Entities.GameDailyHours", b =>
+            {
+                b.HasOne("MyGameStory.Models.Entities.Game", "Game")
+                    .WithMany("DailyHours")
+                    .HasForeignKey("GameId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Game");
+            });
+
+        modelBuilder.Entity("MyGameStory.Models.Entities.Game", b =>
+            {
+                b.Navigation("DailyHours");
             });
 #pragma warning restore 612, 618
     }
