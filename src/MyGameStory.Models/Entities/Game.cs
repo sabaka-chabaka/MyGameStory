@@ -12,4 +12,5 @@ public class Game
     public string ExePath { get; set; } = string.Empty;
     public int Hours { get; set; }
     public int Minutes { get; set; }
+    public Dictionary<DateOnly, int> DailyHours { get; set; } = new();
 }
