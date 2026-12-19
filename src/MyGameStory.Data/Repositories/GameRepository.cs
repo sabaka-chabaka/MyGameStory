@@ -8,12 +8,12 @@ public class GameRepository(AppDbContext db) : IGameRepository
 {
     public async Task<List<Game>> GetAllGames()
     {
-        return  await db.Games.ToListAsync();
+        return await db.Games.Include(g => g.DailyHours).ToListAsync();
     }
 
     public async Task<Game> GetByIdAsync(Guid id, CancellationToken ct)
     {
-        return await db.Games.FirstOrDefaultAsync(x  => x.Id == id, ct) ??
+        return await db.Games.Include(g => g.DailyHours).FirstOrDefaultAsync(x => x.Id == id, ct) ??
             throw new InvalidOperationException($"Game with id {id} not found");
     }
 

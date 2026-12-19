@@ -36,19 +36,28 @@ public class GameMonitor(IGameRepository gameRepository)
         }
     }
 
-    async Task AddTime(Game game, CancellationToken ct)
+    internal async Task AddTime(Game game, CancellationToken ct)
     {
         if (game.Minutes == 59)
         {
             game.Hours++;
             game.Minutes = 0;
-            if (game.DailyHours.Any(h => h.Date == DateOnly.FromDateTime(DateTime.Today)))
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var todayHours = game.DailyHours.FirstOrDefault(h => h.Date == today);
+            if (todayHours is not null)
             {
-                game.DailyHours.FirstOrDefault(h => h.Date == DateOnly.FromDateTime(DateTime.Today))?.Hours = game.Hours;
+                todayHours.Hours++;
             }
             else
             {
-                game.DailyHours.Add(new GameDailyHours{ Date =  DateOnly.FromDateTime(DateTime.Today), Hours = 0, Game = game, GameId = game.Id });
+                game.DailyHours.Add(new GameDailyHours
+                {
+                    Id = Guid.NewGuid(),
+                    Date = today,
+                    Hours = 1,
+                    Game = game,
+                    GameId = game.Id
+                });
             }
         }
         else

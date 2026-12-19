@@ -2,6 +2,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\MyGameStory.Models\MyGameStory.Models.csproj" />
+      <InternalsVisibleTo Include="MyGameStory.Monitor.Tests" />
     </ItemGroup>
 
 </Project>

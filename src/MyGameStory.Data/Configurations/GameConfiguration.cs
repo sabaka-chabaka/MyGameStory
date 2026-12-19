@@ -40,8 +40,6 @@ public class GameConfiguration : IEntityTypeConfiguration<Game>
             .IsRequired()
             .HasDefaultValue(0);
         
-        builder.Property(g => g.DailyHours)
-            .IsRequired();
 
         builder.Property(g => g.Comment)
             .IsRequired()
