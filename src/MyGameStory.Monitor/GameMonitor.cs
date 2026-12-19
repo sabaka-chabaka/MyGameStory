@@ -42,6 +42,14 @@ public class GameMonitor(IGameRepository gameRepository)
         {
             game.Hours++;
             game.Minutes = 0;
+            if (game.DailyHours.Any(h => h.Date == DateOnly.FromDateTime(DateTime.Today)))
+            {
+                game.DailyHours.FirstOrDefault(h => h.Date == DateOnly.FromDateTime(DateTime.Today))?.Hours = game.Hours;
+            }
+            else
+            {
+                game.DailyHours.Add(new GameDailyHours{ Date =  DateOnly.FromDateTime(DateTime.Today), Hours = 0, Game = game, GameId = game.Id });
+            }
         }
         else
         {
